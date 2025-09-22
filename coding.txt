@@ -1,0 +1,36 @@
+import requests
+
+# Webhook URL (replace with your actual webhook URL)
+webhook_url = 'https://discord.com/api/webhooks/1409105331270848553/O7LMWL14AnPsr4yDzYRdCAjzJEOI_VjqFQe9IFjx7Vj9QiGvtYTF-_dJi6Da_VzbSJj2'  # Replace with your actual webhook URL
+
+# Set the PALDO KA NANAMAN SA BMR image as the bot's avatar
+avatar_url = "https://rlv.zcache.com/letter_b_graffiti_alphabet_letters_sticker-r4d7d36acf6cf48de9e352c64239cd127_08m34_644.jpg?rlvnet=1"
+
+# Set the Roblox avatar image URL as the thumbnail for the embed
+roblox_avatar_url = "https://cdn.discordapp.com/attachments/1408824335459942581/1409198967450763284/standard_1.gif?ex=68ae7c8f&is=68ad2b0f&hm=fa63c17bbf198883d34d896f7bd81a3859d309436c3c232e22ce294ca06bfa42&"
+
+# Data structure for the embed
+data = {
+    "username": "SUCCESSFULLY JAY FORCED",  # Name for the webhook
+    "avatar_url": avatar_url,  # Set the custom image as the bot's avatar
+    "embeds": [
+        {
+            "title": "📊 0 • False",
+            "description": "🏛️ **Groups**\n💰 Balance: 0\n🕐 Pending: 0\n🔒 Owned: 0\n\n💸 **Robux**\nRobux: 266\nPending: 14\n\n✅ Successfully Forced\n#0001",
+            "color": 7506394,  # Purple color
+            "thumbnail": {
+                "url": roblox_avatar_url  # Set the Roblox avatar as the embed thumbnail
+            }
+        }
+    ]
+}
+
+# Sending the POST request to the webhook URL
+response = requests.post(webhook_url, json=data)
+
+# Check the result
+if response.status_code == 204:
+    print("Message sent successfully!")
+else:
+    print(f"Failed to send message: {response.status_code}")
+    print(response.text)  # For debugging errors
